@@ -70,11 +70,22 @@
               FontAttributes="Bold"
               CornerRadius="10"
               Padding="10,5"
-              Margin="0,0,0,20"
               VerticalOptions="End"
               Clicked="OnNextButtonClicked"
               HorizontalOptions="Center"
              />
+
+            <Button Text ="Favorita"
+                BackgroundColor="LightBlue"
+                TextColor="#7689de"  
+                FontAttributes="Bold"
+                CornerRadius="10"
+                Padding="10,5"
+                Margin="0,0,0,20"
+                VerticalOptions="End"
+                Clicked="OnShowTopFavoriteClicked"
+                HorizontalOptions="Center">
+            </Button>
 
         </VerticalStackLayout>
     </ScrollView>
