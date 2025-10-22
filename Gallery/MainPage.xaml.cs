@@ -8,6 +8,7 @@ namespace Gallery
     public partial class MainPage : ContentPage
     {
         private Random random = new();
+        // some changes
         private int currentIndex = -1;
         private List<Gallery> Imagelist;
 
@@ -43,8 +44,14 @@ namespace Gallery
             ShowtheImageandDescription();
         }
 
+        private Stack<int> historyStack = new Stack<int>();
+
         private void ShowtheImageandDescription()
         {
+            if (currentIndex >= 0)
+            { 
+            historyStack.Push(currentIndex);
+            }
             currentIndex = random.Next(Imagelist.Count);
             var selectedImage = Imagelist[currentIndex];
             DisplayImage.Source = selectedImage.ImageName;
@@ -59,19 +66,24 @@ namespace Gallery
 
         void OnImageButtonClicked(object sender, EventArgs e)
         {
-            if (currentIndex < 0)
-                return;
+            if (historyStack.Count > 0)
+            {
+                var selectedImage = historyStack.Pop();
 
-           
-            var item = Imagelist[currentIndex];
-            item.Isfavorite = !item.Isfavorite;            
+                if (currentIndex < 0)
+                    return;
 
-           
-            if (item.Isfavorite)
-                FavoritePic.Source = "like_filled.jpg";
-            else
-                FavoritePic.Source = "like.jpg";
 
+                var item = Imagelist[currentIndex];
+                item.Isfavorite = !item.Isfavorite;
+
+
+                if (item.Isfavorite)
+                    FavoritePic.Source = "like_filled.jpg";
+                else
+                    FavoritePic.Source = "like.jpg";
+
+            }
         }
 
         private void OnNextButtonClicked(object sender, EventArgs e)
